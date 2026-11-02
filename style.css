@@ -809,6 +809,44 @@ section {
   scroll-margin-top: 6rem;
 }
 
+/* FORGESIM SUPPORT */
+.case-support-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--panel-radius);
+  background: var(--color-surface);
+}
+
+.case-support-copy {
+  flex: 1 1 28rem;
+  min-width: 0;
+}
+
+.case-support-section .case-support-panel h2 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.case-support-copy p {
+  max-width: 60ch;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.case-support-button {
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+.case-support-footer {
+  font-size: 0.8rem;
+}
+
 /* FORGESIM CASE STUDY */
 .case-back-link {
   color: var(--color-muted);

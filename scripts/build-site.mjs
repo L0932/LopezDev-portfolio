@@ -26,14 +26,14 @@ async function mediaPath(value, extension) {
 async function renderVideo(video) {
   const file = await mediaPath(video.file, /\.mp4$/i);
   const poster = video.poster
-    ? ` poster="${await mediaPath(video.poster, /\.(png|jpe?g|webp|avif)$/i)}"`
-    : "";
+    ? await mediaPath(video.poster, /\.(png|jpe?g|webp|avif)$/i)
+    : "/projects/forgesim/posts/scene-hierarchy/forgesim-video-poster.png";
   if (typeof video.caption !== "string" || !video.caption.trim()) {
     throw new Error("Each demo video needs a caption.");
   }
 
   return `<figure class="case-cover">
-          <video class="article-video" controls muted playsinline preload="none"${poster}>
+          <video class="article-video" controls muted playsinline preload="none" poster="${poster}">
             <source src="${file}" type="video/mp4" />
           </video>
           <figcaption>${escape(video.caption)}</figcaption>

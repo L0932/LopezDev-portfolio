@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Organizing scenes in ForgeSim | Arnold Lopez</title>
+  <meta name="description" content="How ForgeSim preview.15 handles scene groups, reparenting, and edits to imported model instances." />
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../../../style.css" />
+  <link rel="stylesheet" href="../../../../mediaqueries.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../../index.html#profile" aria-label="Arnold Lopez home">
+        <span class="brand-mark" aria-hidden="true">AL</span>
+        <span class="brand-name">Arnold Lopez</span>
+      </a>
+      <a class="case-back-link" href="../../index.html#development-timeline">
+        <span aria-hidden="true">←</span> Back to ForgeSim timeline
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" class="case-intro" tabindex="-1">
+    <div class="container">
+      <article class="case-decisions" aria-labelledby="post-title">
+        <header>
+          <p class="section-eyebrow">Feature write-up · <time datetime="2026-12-10">December 10, 2026</time></p>
+          <h1 id="post-title">Organizing scenes in ForgeSim</h1>
+          <p class="case-hero-summary">How preview.15 lets you reorganize a scene while keeping objects in place.</p>
+        </header>
+
+        <section class="case-decision">
+          <h2>Group objects without moving them</h2>
+          <p>Imagine you have a helmet, a display stand, and a spotlight already positioned in a scene. To organize them as one exhibit, create an empty group and drag the objects under it in the Hierarchy. ForgeSim preserves their world placement during reparenting, so the helmet stays on its stand and the spotlight keeps its aim.</p>
+          <p>Once grouped, the objects can be moved together. Focusing the group frames its visible descendants, which makes it easier to return to the exhibit after working elsewhere in the scene.</p>
+        </section>
+
+        <section class="case-decision">
+          <h2>Keep scene organization separate from model edits</h2>
+          <p>Moving or renaming an entire imported helmet instance keeps its link to the source asset. If you remove an individual node, such as an imported stand, that removal can be stored as a reversible override. The Hierarchy shows the instance’s link state so you can tell when it has overrides or has been detached.</p>
+          <p>Detaching gives the instance independent project assets. That’s useful when you want to edit a copy independently of its source model.</p>
+        </section>
+
+        <p><a href="https://github.com/L0932/ForgeSim/releases/tag/v0.1.0-preview.15">Read the preview.15 release notes</a></p>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

@@ -10,7 +10,7 @@ if (previewPlayer) {
       event.preventDefault();
       if (!playerFrame) {
         playerFrame = document.createElement("iframe");
-        playerFrame.title = "ForgeSim preview walkthrough";
+        playerFrame.title = "ForgeSim preview video";
         playerFrame.src = "https://www.youtube-nocookie.com/embed/Zy7cbPEg-zg?autoplay=1";
         playerFrame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
         playerFrame.referrerPolicy = "strict-origin-when-cross-origin";

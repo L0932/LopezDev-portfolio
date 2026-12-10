@@ -956,9 +956,24 @@ section {
 }
 
 .case-capabilities p,
-.case-decision p {
+.case-decision p,
+.case-decision > :is(ol, dl) {
   font-size: 0.9rem;
   line-height: 1.8;
+}
+
+.case-decision > :is(ol, dl) {
+  margin-block: 0.75rem;
+  color: var(--color-muted);
+}
+
+.case-decision > ol {
+  padding-inline-start: 1.5em;
+}
+
+.case-decision > ol li + li,
+.case-decision > dl dd + dt {
+  margin-top: 0.5rem;
 }
 
 .case-decisions {

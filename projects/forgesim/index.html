@@ -530,39 +530,66 @@
         <h3>Browse by date</h3>
       </nav>
       <div class="timeline-feed">
+        <div class="timeline-type-filter" data-timeline-type-filter hidden>
+          <label for="timeline-type">Post type</label>
+          <select id="timeline-type">
+            <option value="">All posts</option>
+            <option value="article">Articles</option>
+            <option value="release">Release notes</option>
+            <option value="video">Videos</option>
+          </select>
+        </div>
         <p class="timeline-period" role="status" data-timeline-period hidden></p>
-        <article class="timeline-post">
-          <time datetime="2026-12-10">December 10, 2026</time>
+        <article class="timeline-post" data-post-type="article">
+          <p class="timeline-post-meta">
+            <span class="timeline-post-type">Article</span>
+            <time datetime="2026-12-10">December 10, 2026</time>
+          </p>
           <h3>Organizing scenes in ForgeSim</h3>
           <p>A closer look at grouping objects without moving them, and how ForgeSim keeps track of changes to imported models.</p>
           <a href="./posts/scene-hierarchy/index.html">Read the article</a>
         </article>
-        <article class="timeline-post">
-          <time datetime="2026-12-09">December 9, 2026</time>
-          <h3>ForgeSim preview walkthrough</h3>
+        <article class="timeline-post" data-post-type="video">
+          <p class="timeline-post-meta">
+            <span class="timeline-post-type">Video</span>
+            <time datetime="2026-12-09">December 9, 2026</time>
+          </p>
+          <h3>ForgeSim preview video</h3>
           <p>See the real-time editor in action, from importing assets to lighting and exploring a scene.</p>
           <a href="https://youtu.be/Zy7cbPEg-zg">Watch the walkthrough on YouTube</a>
         </article>
-        <article class="timeline-post">
-          <time datetime="2026-12-05">December 5, 2026</time>
+        <article class="timeline-post" data-post-type="release">
+          <p class="timeline-post-meta">
+            <span class="timeline-post-type">Release notes</span>
+            <time datetime="2026-12-05">December 5, 2026</time>
+          </p>
           <h3>Preview.15 brings scene hierarchy tools</h3>
           <p>Group and reparent objects, rename them inline, and duplicate or delete entire subtrees. Imported models can now show whether they’re linked, overridden, or detached.</p>
           <a href="https://github.com/L0932/ForgeSim/releases/tag/v0.1.0-preview.15">Read the preview.15 release notes</a>
         </article>
-        <article class="timeline-post">
-          <time datetime="2026-12-03">December 3, 2026</time>
+        <article class="timeline-post" data-post-type="release">
+          <p class="timeline-post-meta">
+            <span class="timeline-post-type">Release notes</span>
+            <time datetime="2026-12-03">December 3, 2026</time>
+          </p>
           <h3>Preview.14 improves project portability</h3>
           <p>Import external glTF models with their dependencies, save scenes into another project, and work across scene scales with an adaptive grid.</p>
           <a href="https://github.com/L0932/ForgeSim/releases/tag/v0.1.0-preview.14">Read the preview.14 release notes</a>
         </article>
-        <article class="timeline-post">
-          <time datetime="2026-11-25">November 25, 2026</time>
+        <article class="timeline-post" data-post-type="release">
+          <p class="timeline-post-meta">
+            <span class="timeline-post-type">Release notes</span>
+            <time datetime="2026-11-25">November 25, 2026</time>
+          </p>
           <h3>Preview.12 adds height displacement</h3>
           <p>Apply height maps in the material inspector. This preview also speeds up scene loading by reusing unchanged model resources.</p>
           <a href="https://github.com/L0932/ForgeSim/releases/tag/v0.1.0-preview.12">Read the preview.12 release notes</a>
         </article>
-        <article class="timeline-post">
-          <time datetime="2026-10-26">October 26, 2026</time>
+        <article class="timeline-post" data-post-type="release">
+          <p class="timeline-post-meta">
+            <span class="timeline-post-type">Release notes</span>
+            <time datetime="2026-10-26">October 26, 2026</time>
+          </p>
           <h3>Preview.2 adds a Windows installer</h3>
           <p>Install the ForgeSim Sandbox with a Start Menu shortcut or run it from the portable ZIP.</p>
           <a href="https://github.com/L0932/ForgeSim/releases/tag/v0.1.0-preview.2">Read the preview.2 release notes</a>

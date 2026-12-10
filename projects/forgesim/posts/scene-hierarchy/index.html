@@ -34,15 +34,68 @@
         </header>
 
         <section class="case-decision">
+          <h2>Read the scene as a tree</h2>
+          <p>The Hierarchy lists the objects in your scene. An indented row is a child of the row above it at the previous level. A parent can contain other groups, so you can collapse a whole assembly or expand it to select a specific part. Picking an object in the viewport can also reveal its row in the Hierarchy, and you can use the keyboard to navigate objects and imported nodes.</p>
+          <p>If you’ve used Unity, the parent-child model will feel familiar. The <a href="https://docs.unity.com/en-us/engine/6000.0/manual/unity-editor/editor-windows-views-reference/hierarchy-window/hierarchy#group-items-using-parenting">Unity 6 Hierarchy guide</a> introduces the same basic idea of grouping objects so they can transform together.</p>
+          <figure class="case-cover">
+          <video controls muted loop playsinline preload="none"
+                poster="./forgesim-video-poster.png"
+                width="1920" height="1080"
+                style="display: block; width: 100%; height: auto;">
+            <source src="./hierarchy-select.mp4" type="video/mp4" />
+            <a href="./hierarchy-select.mp4">Download the grouping demo</a>
+          </video>
+          <figcaption>Selecting objects and their children in the hierarchy.</figcaption>         
+          </figure>
+        </section>
+
+        <section class="case-decision">
           <h2>Group objects without moving them</h2>
-          <p>Imagine you have a helmet, a display stand, and a spotlight already positioned in a scene. To organize them as one exhibit, create an empty group and drag the objects under it in the Hierarchy. ForgeSim preserves their world placement during reparenting, so the helmet stays on its stand and the spotlight keeps its aim.</p>
-          <p>Once grouped, the objects can be moved together. Focusing the group frames its visible descendants, which makes it easier to return to the exhibit after working elsewhere in the scene.</p>
+          <p>In the workshop scene below, the generator sits on a green workbench. If you want to reposition that setup together, you can group the objects in the Hierarchy:</p>
+          <ol>
+            <li>Create an empty group in the Hierarchy and rename it <strong>Generator Setup</strong>.</li>
+            <li>Drag the generator and workbench onto the group. ForgeSim preserves their world placement during reparenting, so the generator stays where you placed it on the workbench.</li>
+            <li>Select the group and move it to reposition the whole setup. Focus the group to frame its visible descendants in the viewport.</li>
+          </ol>
+          <p>The distinction is between moving an object and changing which parent it follows. Reparenting recalculates the child’s transform relative to its new parent so the scene looks the same immediately after the drop. Moving the parent afterward moves the children with it.</p>
+          <figure class="case-cover">
+          <video controls muted loop playsinline preload="none"
+                poster="./forgesim-video-poster.png"
+                width="1920" height="1080"
+                style="display: block; width: 100%; height: auto;">
+            <source src="./hierarchy-grouping.mp4" type="video/mp4" />
+            <a href="./hierarchy-grouping.mp4">Download the grouping demo</a>
+          </video>
+            <figcaption>Moving objects under a group and transforming them using the parent group object.</figcaption>
+          </figure>
+        </section>
+
+        <section class="case-decision">
+          <h2>Edit a branch of the scene</h2>
+          <p>Rename an object inline when its purpose changes. Duplicate a subtree to reuse an assembly or delete a subtree to remove the parent and its descendants together. Undo and redo are available for hierarchy edits, so you can try a different structure and walk the edit back.</p>
+          <figure class="case-cover">
+          <video controls muted loop playsinline preload="none"
+                poster="./forgesim-video-poster.png"
+                width="1920" height="1080"
+                style="display: block; width: 100%; height: auto;">
+            <source src="./hierarchy-rename.mp4" type="video/mp4" />
+            <a href="./hierarchy-rename.mp4">Download the grouping demo</a>
+          </video>
+            <figcaption>Duplicating and renaming objects in the hierarchy.</figcaption>
+          </figure>
         </section>
 
         <section class="case-decision">
           <h2>Keep scene organization separate from model edits</h2>
-          <p>Moving or renaming an entire imported helmet instance keeps its link to the source asset. If you remove an individual node, such as an imported stand, that removal can be stored as a reversible override. The Hierarchy shows the instance’s link state so you can tell when it has overrides or has been detached.</p>
-          <p>Detaching gives the instance independent project assets. That’s useful when you want to edit a copy independently of its source model.</p>
+          <p>An imported glTF model can bring its own tree of nodes. Moving or renaming the whole helmet instance keeps the link to its source asset. Editing a node inside that instance is a different operation. For example, removing a stand that came with the model can be recorded as an override, and ForgeSim lets you restore that node later.</p>
+          <dl>
+            <dt><strong>Linked</strong></dt>
+            <dd>The instance references the source model.</dd>
+            <dt><strong>Linked with overrides</strong></dt>
+            <dd>The instance still references the source and records supported changes made to this copy.</dd>
+            <dt><strong>Detached</strong></dt>
+            <dd>The instance uses independent project assets. Detach when you want to edit the copy independently of the source model.</dd>
+          </dl>
         </section>
 
         <p><a href="https://github.com/L0932/ForgeSim/releases/tag/v0.1.0-preview.15">Read the preview.15 release notes</a></p>

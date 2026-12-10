@@ -4,6 +4,8 @@
 
   const archive = timeline.querySelector("[data-timeline-archive]");
   const period = timeline.querySelector("[data-timeline-period]");
+  const typeFilter = timeline.querySelector("[data-timeline-type-filter]");
+  const typeSelect = typeFilter.querySelector("select");
   const posts = [...timeline.querySelectorAll(".timeline-post")].map((article) => ({
     article,
     date: article.querySelector("time").dateTime
@@ -14,6 +16,23 @@
   const dates = [...new Set(posts.map(({ date }) => date))];
   const years = [...new Set(dates.map((date) => date.slice(0, 4)))];
   const buttons = [];
+  let selectedPrefix = "";
+  let selectedPeriod = "Latest updates";
+
+  function renderPosts() {
+    const type = typeSelect.value;
+    let hasMatches = false;
+    for (const { article, date } of posts) {
+      const matches = date.startsWith(selectedPrefix) &&
+        (!type || article.dataset.postType === type);
+      article.hidden = !matches;
+      hasMatches ||= matches;
+    }
+    period.textContent = hasMatches
+      ? selectedPeriod
+      : `${selectedPeriod} · No posts match these filters.`;
+  }
+
   const formatDate = (date, options) => new Intl.DateTimeFormat("en-US", {
     ...options,
     timeZone: "UTC"
@@ -30,13 +49,12 @@
     button.setAttribute("aria-pressed", "false");
     buttons.push(button);
     button.addEventListener("click", () => {
-      for (const { article, date } of posts) {
-        article.hidden = !date.startsWith(prefix);
-      }
+      selectedPrefix = prefix;
+      selectedPeriod = label;
       for (const filter of buttons) {
         filter.setAttribute("aria-pressed", String(filter === button));
       }
-      period.textContent = label;
+      renderPosts();
     });
     parent.append(button);
     return button;
@@ -75,7 +93,9 @@
     }
   }
 
+  typeSelect.addEventListener("change", renderPosts);
   latest.click();
+  typeFilter.hidden = false;
   archive.hidden = false;
   period.hidden = false;
 })();

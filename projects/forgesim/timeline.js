@@ -1,4 +1,4 @@
-(function initializeTimeline() {
+(async function initializeTimeline() {
   const timeline = document.querySelector("[data-timeline]");
   if (!timeline) return;
 
@@ -6,6 +6,44 @@
   const period = timeline.querySelector("[data-timeline-period]");
   const typeFilter = timeline.querySelector("[data-timeline-type-filter]");
   const typeSelect = typeFilter.querySelector("select");
+  const feed = timeline.querySelector(".timeline-feed");
+  const existingReleaseLinks = new Set(
+    [...feed.querySelectorAll('[data-post-type="release"] a')].map((link) => link.href)
+  );
+
+  // Keep the curated cards and their summaries when a release already has one.
+  for (const release of await forgeSimReleases) {
+    const url = `https://github.com/L0932/ForgeSim/releases/tag/${release.tag_name}`;
+    if (existingReleaseLinks.has(url)) continue;
+    existingReleaseLinks.add(url);
+
+    const article = document.createElement("article");
+    article.className = "timeline-post";
+    article.dataset.postType = "release";
+
+    const meta = document.createElement("p");
+    meta.className = "timeline-post-meta";
+    const label = document.createElement("span");
+    label.className = "timeline-post-type";
+    label.textContent = "Release notes";
+    const time = document.createElement("time");
+    const published = new Date(release.published_at);
+    time.dateTime = published.toISOString().slice(0, 10);
+    time.textContent = published.toLocaleDateString("en-US", {
+      dateStyle: "long",
+      timeZone: "UTC"
+    });
+    meta.append(label, time);
+
+    const title = document.createElement("h3");
+    title.textContent = release.name?.trim() || `ForgeSim ${release.tag_name.slice(1)}`;
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = `Read the ${release.tag_name.slice(1)} release notes`;
+    article.append(meta, title, link);
+    feed.append(article);
+  }
+
   const posts = [...timeline.querySelectorAll(".timeline-post")].map((article) => ({
     article,
     date: article.querySelector("time").dateTime

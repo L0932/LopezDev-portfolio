@@ -113,12 +113,11 @@
       </h1>
 
         <p class="case-hero-summary">
-          A modern C++ engine and interactive simulation editor.
+          A C++20 and OpenGL engine with a real-time 3D scene editor.
         </p>
 
         <p class="case-hero-description">
-          Rendering, glTF assets, editable lighting,
-          and practical scene tools.
+          Import glTF models, organize objects, and adjust lighting as you edit.
         </p>
 
         <div
@@ -131,7 +130,7 @@
             <a
               class="hero-button hero-button-primary download-button case-download-primary"
               data-release-installer
-              href="https://github.com/L0932/ForgeSim/releases/download/v0.1.0-preview.2/ForgeSim-0.1.0-preview.2-Windows-AMD64-Setup.exe"
+              href="https://github.com/L0932/ForgeSim/releases/download/v0.1.0-preview.15/ForgeSim-0.1.0-preview.15-Windows-AMD64-Setup.exe"
             >
               <svg
                 class="button-icon"
@@ -164,7 +163,7 @@
           </div>
 
           <p class="download-meta">
-            <span class="download-version">0.1.0-preview.2</span>
+            <span class="download-version">0.1.0-preview.15</span>
             <span class="preview-badge">Preview</span>
             <span>Windows x64</span>
           </p>
@@ -173,7 +172,7 @@
             <li>
               <a
                 data-release-zip
-                href="https://github.com/L0932/ForgeSim/releases/download/v0.1.0-preview.2/ForgeSim-0.1.0-preview.2-Windows-AMD64.zip"
+                href="https://github.com/L0932/ForgeSim/releases/download/v0.1.0-preview.15/ForgeSim-0.1.0-preview.15-Windows-AMD64.zip"
               >
                 Portable ZIP
               </a>
@@ -182,7 +181,7 @@
             <li>
               <a
                 data-release-notes
-                href="https://github.com/L0932/ForgeSim/releases/tag/v0.1.0-preview.2"
+                href="https://github.com/L0932/ForgeSim/releases/tag/v0.1.0-preview.15"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -225,29 +224,30 @@
         </div>
       </div>
 
-      <figure class="case-cover case-hero-cover">
-        <a
-          class="case-image-link"
-          href="../../assets/forgesim-editor.png"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Open the ForgeSim Flight Helmet screenshot at full resolution in a new tab"
-        >
-          <img
-            src="../../assets/forgesim-editor.png"
-            alt="Flight Helmet rendered in ForgeSim's docked editor, with scene hierarchy and property controls."
-            fetchpriority="high"
-          />
-        </a>
-
-        <figcaption>
-          Flight Helmet rendered in ForgeSim.
-          Model from
+      <figure class="case-hero-cover">
+        <div class="case-video" data-preview-player>
           <a
-            href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/FlightHelmet"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Khronos glTF Sample Assets</a>.
+            class="case-video-poster"
+            data-play-preview
+            href="https://youtu.be/Zy7cbPEg-zg"
+            aria-label="Play the ForgeSim preview"
+          >
+            <img
+              src="../../assets/forgesim-video-poster.jpg"
+              alt=""
+              width="1280"
+              height="720"
+              fetchpriority="high"
+            />
+            <span class="case-video-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+          </a>
+        </div>
+        <figcaption>
+          <a href="https://youtu.be/Zy7cbPEg-zg">Watch on YouTube</a>
         </figcaption>
       </figure>
     </div>
@@ -399,6 +399,8 @@
 
     <p class="gallery-intro">
       Explore scenes and materials rendered in the current editor.
+      Flight Helmet model from
+      <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/FlightHelmet">Khronos glTF Sample Assets</a>.
     </p>
 
     <div class="scene-gallery" data-gallery>
@@ -678,6 +680,7 @@
     </div>
   </footer>
 
+  <script src="./preview.js"></script>
   <script src="./gallery.js"></script>
   <script src="./release.js"></script>
 </body>

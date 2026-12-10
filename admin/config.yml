@@ -2,6 +2,7 @@ backend:
   name: github
   repo: L0932/LopezDev-portfolio
   branch: main
+  auth_scope: public_repo
 
 publish_mode: editorial_workflow
 media_folder: assets/forgesim-posts

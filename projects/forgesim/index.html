@@ -40,6 +40,7 @@
 
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../mediaqueries.css" />
+    <link rel="stylesheet" href="./timeline.css" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arnold Lopez" />
@@ -168,7 +169,7 @@
             <span>Windows x64</span>
           </p>
 
-          <ul class="download-links" aria-label="Download resources">
+          <ul class="download-links" aria-label="ForgeSim resources">
             <li>
               <a
                 data-release-zip
@@ -188,39 +189,13 @@
                 Release notes and checksums
               </a>
             </li>
+
+            <li><a href="#development-timeline">Development timeline</a></li>
           </ul>
 
           <p class="case-hero-requirements">
             Requires OpenGL 4.6 · Unsigned preview
           </p>
-
-          <details class="case-installation">
-            <summary>Installation details</summary>
-
-            <div class="case-installation-copy">
-              <p>
-                Run the installer and follow the setup instructions.
-                Alternatively, extract the entire portable ZIP and
-                launch ForgeSimSandbox.exe.
-              </p>
-
-              <p>
-                The installer is unsigned. Windows or your browser
-                may display a publisher or download-reputation warning.
-              </p>
-
-              <p>
-                Includes the PBR material gallery and HDR environment.
-                Flight Helmet and workshop assets shown on this page
-                are not bundled.
-              </p>
-
-              <p>
-                This is an early development preview. Physics,
-                mechanical interactions, and VR are not yet available.
-              </p>
-            </div>
-          </details>
         </div>
       </div>
 
@@ -250,6 +225,35 @@
           <a href="https://youtu.be/Zy7cbPEg-zg">Watch on YouTube</a>
         </figcaption>
       </figure>
+
+      <details class="case-installation">
+        <summary>Installation and what’s included</summary>
+
+        <div class="case-installation-copy">
+          <p>
+            Run the installer and follow the setup instructions.
+            Alternatively, extract the entire portable ZIP and
+            launch ForgeSimSandbox.exe.
+          </p>
+
+          <p>
+            The installer is unsigned. Windows or your browser
+            may display a publisher or download-reputation warning.
+          </p>
+
+          <p>
+            Explore materials and adjust lights in the included PBR
+            material gallery and HDR environment.
+            Flight Helmet and workshop assets shown on this page
+            are not bundled.
+          </p>
+
+          <p>
+            This is an early development preview. Physics,
+            mechanical interactions, and VR are not yet available.
+          </p>
+        </div>
+      </details>
     </div>
 
     <dl class="case-facts case-hero-facts">
@@ -352,42 +356,6 @@
             and editor behaviors.
           </p>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-section case-support-section" aria-labelledby="support-title">
-    <div class="container">
-      <div class="case-support-panel">
-        <div class="case-support-copy">
-          <h2 id="support-title">Help build what comes next.</h2>
-          <p>Support ongoing development, testing, and new showcase scenes.</p>
-        </div>
-
-        <a
-          class="hero-button hero-button-primary case-support-button"
-          href="https://ko-fi.com/arnoldlopez"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg
-            class="button-icon"
-            viewBox="0 0 24 24"
-            width="20"
-            height="20"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
-          </svg>
-          Support on Ko-fi
-          <span aria-hidden="true">↗</span>
-        </a>
       </div>
     </div>
   </section>
@@ -518,146 +486,119 @@
     </div>
   </div>
 </section>
-  <section class="case-section" aria-labelledby="decisions-title">
-  <div class="container">
-    <p class="section-eyebrow">Engineering decisions</p>
-    <h2 id="decisions-title">Designing the foundations</h2>
-
-    <div class="case-decisions">
-      <article class="case-decision">
-        <h3>Separate simulation timing from rendering</h3>
-
-        <p>
-          ForgeSim advances scheduled simulation updates at a fixed
-          interval while rendering runs separately. Bounded catch-up
-          prevents a slow frame from triggering unlimited updates.
-        </p>
-
-        <p>
-          Sustained overload still requires an explicit policy for
-          handling simulation time. A fixed timestep alone does not
-          guarantee deterministic results.
-        </p>
-      </article>
-
-      <article class="case-decision">
-        <h3>Use glTF as the first asset format</h3>
-
-        <p>
-          A focused asset pipeline handles multiple meshes, materials,
-          textures, and node transforms. It supplies fallback textures
-          and generates missing normals or tangents where supported
-          by the source data.
-        </p>
-
-        <p>
-          Supporting one initial format keeps development manageable.
-          Compatibility depends on the glTF features used by each asset;
-          support does not yet extend to every extension or material model.
-        </p>
-      </article>
-    </div>
-  </div>
-</section>
-    <section class="case-section" aria-labelledby="direction-title">
-      <div class="container">
-        <p class="section-eyebrow">Development direction</p>
-        <h2 id="direction-title">From engine foundations to simulation</h2>
-
-        <div class="case-prose">
-          <p>
-            ForgeSim remains in active development. The current work
-            establishes rendering and editor infrastructure; the
-            longer-term direction is interactive mechanical systems,
-            equipment behavior, and procedural training scenarios.
-          </p>
-
-          <p>
-            Future work includes expanding simulation capabilities,
-            improving authoring workflows, and introducing immersive
-            interaction as the underlying systems mature. These are
-            development goals, not completed features.
-          </p>
-
-          <p>
-            The repository contains implementation details, build
-            instructions, known limitations, and the evolving roadmap.
-          </p>
+  <section class="case-section case-support-section" aria-labelledby="support-title">
+    <div class="container">
+      <div class="case-support-panel">
+        <div class="case-support-copy">
+          <h2 id="support-title">Help build what comes next.</h2>
+          <p>Support ongoing development, testing, and new showcase scenes.</p>
         </div>
 
-        <div class="hero-actions case-actions">
-          <a
-            class="hero-button hero-button-primary"
-            href="https://github.com/L0932/ForgeSim"
-            target="_blank"
-            rel="noopener noreferrer"
+        <a
+          class="hero-button hero-button-primary case-support-button"
+          href="https://ko-fi.com/arnoldlopez"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            class="button-icon"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
           >
-            Explore the Repository
-          </a>
-
-          <a
-            class="hero-button hero-button-secondary"
-            href="../../index.html#contact"
-          >
-            Get in Touch
-          </a>
-        </div>
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
+          </svg>
+          Support on Ko-fi
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="case-section" aria-labelledby="questions-title">
+<section id="development-timeline" class="case-section" aria-labelledby="timeline-title" data-timeline>
   <div class="container">
-    <p class="section-eyebrow">About the project</p>
-    <h2 id="questions-title">Questions &amp; Answers</h2>
-
-    <div class="case-decisions">
-      <article class="case-decision">
-        <h3>Is ForgeSim a game?</h3>
-        <p>
-          ForgeSim is an engine and editor being developed to create
-          interactive 3D experiences, with a particular interest in
-          machinery and simulation. An engine provides the underlying
-          systems for displaying a scene, responding to input, and
-          coordinating how things change over time.
-        </p>
-      </article>
-
-      <article class="case-decision">
-        <h3>What does the editor do?</h3>
-        <p>
-          It provides a visual workspace for loading scenes, arranging
-          objects, editing lights, and inspecting properties. These tools
-          let you work with a scene while seeing the results.
-        </p>
-      </article>
-
-      <article class="case-decision">
-        <h3>Why build an engine?</h3>
-        <p>
-          Building ForgeSim gives me direct experience designing
-          rendering systems, development tools, and simulation
-          foundations and exploring how they can work together.
-          It also provides a place to investigate practical ways
-          to improve development workflows.
-        </p>
-      </article>
-
-      <article class="case-decision">
-        <h3>What can I try today?</h3>
-        <p>
-          The Windows preview includes a material gallery where you can
-          explore different surfaces, adjust lighting, and use the
-          scene-editing tools. Physics, mechanical interactions,
-          and VR are not yet available.
-        </p>
-        <p>
-          <a href="#download">Download the Windows preview</a>
-          to try the current version.
-        </p>
-      </article>
+    <h2 id="timeline-title">Development timeline</h2>
+    <div class="timeline-layout">
+      <nav class="timeline-archive" aria-label="Browse updates by date" data-timeline-archive hidden>
+        <h3>Browse by date</h3>
+      </nav>
+      <div class="timeline-feed">
+        <div class="timeline-type-filter" data-timeline-type-filter hidden>
+          <label for="timeline-type">Post type</label>
+          <select id="timeline-type">
+            <option value="">All posts</option>
+            <option value="article">Articles</option>
+            <option value="release">Release notes</option>
+            <option value="video">Videos</option>
+          </select>
+        </div>
+        <p class="timeline-period" role="status" data-timeline-period hidden></p>
+        <article class="timeline-post" data-post-type="article">
+          <p class="timeline-post-meta">
+            <span class="timeline-post-type">Article</span>
+            <time datetime="2026-12-10">December 10, 2026</time>
+          </p>
+          <h3>Organizing scenes in ForgeSim</h3>
+          <p>A closer look at grouping objects without moving them, and how ForgeSim keeps track of changes to imported models.</p>
+          <a href="./posts/scene-hierarchy/index.html">Read the article</a>
+        </article>
+        <article class="timeline-post" data-post-type="video">
+          <p class="timeline-post-meta">
+            <span class="timeline-post-type">Video</span>
+            <time datetime="2026-12-09">December 9, 2026</time>
+          </p>
+          <h3>ForgeSim preview video</h3>
+          <p>See the real-time editor in action, from importing assets to lighting and exploring a scene.</p>
+          <a href="https://youtu.be/Zy7cbPEg-zg">Watch the walkthrough on YouTube</a>
+        </article>
+        <article class="timeline-post" data-post-type="release">
+          <p class="timeline-post-meta">
+            <span class="timeline-post-type">Release notes</span>
+            <time datetime="2026-12-05">December 5, 2026</time>
+          </p>
+          <h3>Preview.15 brings scene hierarchy tools</h3>
+          <p>Group and reparent objects, rename them inline, and duplicate or delete entire subtrees. Imported models can now show whether they’re linked, overridden, or detached.</p>
+          <a href="https://github.com/L0932/ForgeSim/releases/tag/v0.1.0-preview.15">Read the preview.15 release notes</a>
+        </article>
+        <article class="timeline-post" data-post-type="release">
+          <p class="timeline-post-meta">
+            <span class="timeline-post-type">Release notes</span>
+            <time datetime="2026-12-03">December 3, 2026</time>
+          </p>
+          <h3>Preview.14 improves project portability</h3>
+          <p>Import external glTF models with their dependencies, save scenes into another project, and work across scene scales with an adaptive grid.</p>
+          <a href="https://github.com/L0932/ForgeSim/releases/tag/v0.1.0-preview.14">Read the preview.14 release notes</a>
+        </article>
+        <article class="timeline-post" data-post-type="release">
+          <p class="timeline-post-meta">
+            <span class="timeline-post-type">Release notes</span>
+            <time datetime="2026-11-25">November 25, 2026</time>
+          </p>
+          <h3>Preview.12 adds height displacement</h3>
+          <p>Apply height maps in the material inspector. This preview also speeds up scene loading by reusing unchanged model resources.</p>
+          <a href="https://github.com/L0932/ForgeSim/releases/tag/v0.1.0-preview.12">Read the preview.12 release notes</a>
+        </article>
+        <article class="timeline-post" data-post-type="release">
+          <p class="timeline-post-meta">
+            <span class="timeline-post-type">Release notes</span>
+            <time datetime="2026-10-26">October 26, 2026</time>
+          </p>
+          <h3>Preview.2 adds a Windows installer</h3>
+          <p>Install the ForgeSim Sandbox with a Start Menu shortcut or run it from the portable ZIP.</p>
+          <a href="https://github.com/L0932/ForgeSim/releases/tag/v0.1.0-preview.2">Read the preview.2 release notes</a>
+        </article>
+      </div>
     </div>
   </div>
 </section>
+
   </main>
 
   <footer class="site-footer">
@@ -682,6 +623,7 @@
 
   <script src="./preview.js"></script>
   <script src="./gallery.js"></script>
+  <script src="./timeline.js"></script>
   <script src="./release.js"></script>
 </body>
 </html>

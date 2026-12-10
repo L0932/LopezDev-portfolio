@@ -147,9 +147,15 @@
 
 /* FORGESIM SPLIT INTRO */
 @media (min-width: 1001px) {
+  .case-hero-layout {
+    row-gap: 0;
+  }
+
   .case-hero-layout > .case-hero-cover {
-    align-self: end;
-    margin-block-end: 1rem;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin-block-start: clamp(2.5rem, 5vw, 5rem);
   }
 }
 

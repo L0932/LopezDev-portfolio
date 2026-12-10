@@ -1,0 +1,35 @@
+backend:
+  name: github
+  repo: L0932/LopezDev-portfolio
+  branch: main
+
+publish_mode: editorial_workflow
+media_folder: assets/forgesim-posts
+public_folder: /assets/forgesim-posts
+
+collections:
+  - name: forgesim_articles
+    label: ForgeSim articles
+    label_singular: ForgeSim article
+    folder: content/forgesim
+    create: true
+    extension: json
+    format: json
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Publication date
+        name: date
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+      - { label: Timeline summary, name: summary, widget: text }
+      - { label: Article, name: body, widget: markdown }
+      - label: Demo videos
+        name: videos
+        widget: list
+        required: false
+        fields:
+          - { label: MP4 file, name: file, widget: file }
+          - { label: Caption, name: caption, widget: string }
+          - { label: Poster, name: poster, widget: image, required: false }

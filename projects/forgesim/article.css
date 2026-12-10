@@ -18,6 +18,10 @@
   padding-inline-start: 1.5em;
 }
 
+.article-downloads li + li {
+  margin-top: 0.65rem;
+}
+
 .article-content img,
 .article-video {
   display: block;

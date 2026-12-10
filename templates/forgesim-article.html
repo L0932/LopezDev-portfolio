@@ -29,7 +29,7 @@
     <div class="container">
       <article class="case-decisions" aria-labelledby="post-title">
         <header>
-          <p class="section-eyebrow">Article · <time datetime="{{date}}">{{displayDate}}</time></p>
+          <p class="section-eyebrow">{{categories}} · <time datetime="{{date}}">{{displayDate}}</time></p>
           <h1 id="post-title">{{title}}</h1>
           <p class="case-hero-summary">{{summary}}</p>
         </header>
@@ -37,6 +37,7 @@
         <div class="case-decision article-content">
           {{body}}
         </div>
+        {{downloads}}
         {{videos}}
       </article>
     </div>

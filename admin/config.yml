@@ -10,8 +10,8 @@ public_folder: /assets/forgesim-posts
 
 collections:
   - name: forgesim_articles
-    label: ForgeSim articles
-    label_singular: ForgeSim article
+    label: ForgeSim posts
+    label_singular: ForgeSim post
     folder: content/forgesim
     create: true
     extension: json
@@ -25,7 +25,33 @@ collections:
         time_format: false
         format: YYYY-MM-DD
       - { label: Timeline summary, name: summary, widget: text }
-      - { label: Article, name: body, widget: markdown }
+      - label: Categories
+        name: categories
+        widget: select
+        multiple: true
+        required: false
+        hint: Choose every category that applies. Posts without a selection appear under Articles.
+        options:
+          - { label: Article, value: article }
+          - { label: Video, value: video }
+          - { label: Announcement, value: announcement }
+          - { label: Asset, value: asset }
+          - { label: Sample Project, value: sample-project }
+      - { label: Post body, name: body, widget: markdown }
+      - label: Downloads
+        label_singular: Download
+        name: downloads
+        widget: list
+        required: false
+        hint: Add hosted ZIPs or individual files. Put ForgeSim version and opening instructions in the post body.
+        fields:
+          - { label: Link text, name: label, widget: string }
+          - label: Download URL
+            name: url
+            widget: string
+            pattern: ['^https://[^\s/]+\S*$', 'Enter a full HTTPS URL.']
+          - { label: License, name: license, widget: string }
+          - { label: Credits, name: credits, widget: string, required: false }
       - label: Demo videos
         name: videos
         widget: list

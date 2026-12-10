@@ -1314,6 +1314,53 @@ section {
   color: var(--color-bg);
 }
 
+.case-video {
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  scroll-margin-top: 6rem;
+}
+
+.case-video-poster {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+
+.case-video-poster img,
+.case-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 11px;
+}
+
+.case-video-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: rgb(7 17 29 / 88%);
+  color: #fff;
+}
+
+.case-video-poster:hover .case-video-play,
+.case-video-poster:focus-visible .case-video-play {
+  background: var(--color-bg);
+  border-color: var(--color-accent);
+}
+
+.case-hero-cover figcaption {
+  margin-top: 0.6rem;
+}
+
 /* More visible labels in the project facts strip */
 .case-hero-facts dt {
   margin-bottom: 0.65rem;

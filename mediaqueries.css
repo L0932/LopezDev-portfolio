@@ -146,6 +146,13 @@
 }
 
 /* FORGESIM SPLIT INTRO */
+@media (min-width: 1001px) {
+  .case-hero-layout > .case-hero-cover {
+    align-self: end;
+    margin-block-end: 1rem;
+  }
+}
+
 @media (max-width: 1000px) {
   .case-hero-layout {
     grid-template-columns: 1fr;

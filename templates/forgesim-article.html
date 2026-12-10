@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{title}} | Arnold Lopez</title>
+  <meta name="description" content="{{summary}}" />
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../../../style.css" />
+  <link rel="stylesheet" href="../../../../mediaqueries.css" />
+  <link rel="stylesheet" href="../../article.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../../index.html#profile" aria-label="Arnold Lopez home">
+        <span class="brand-mark" aria-hidden="true">AL</span>
+        <span class="brand-name">Arnold Lopez</span>
+      </a>
+      <a class="case-back-link" href="../../index.html#development-timeline">
+        <span aria-hidden="true">←</span> Back to ForgeSim timeline
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" class="case-intro" tabindex="-1">
+    <div class="container">
+      <article class="case-decisions" aria-labelledby="post-title">
+        <header>
+          <p class="section-eyebrow">Article · <time datetime="{{date}}">{{displayDate}}</time></p>
+          <h1 id="post-title">{{title}}</h1>
+          <p class="case-hero-summary">{{summary}}</p>
+        </header>
+
+        <div class="case-decision article-content">
+          {{body}}
+        </div>
+        {{videos}}
+      </article>
+    </div>
+  </main>
+</body>
+</html>

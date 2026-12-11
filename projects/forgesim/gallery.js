@@ -1,5 +1,6 @@
 document.querySelectorAll("[data-gallery]").forEach((gallery) => {
   const thumbnails = [...gallery.querySelectorAll(".gallery-thumbnail")];
+  if (thumbnails.length < 2) return;
   const image = gallery.querySelector(".gallery-image");
   const imageLink = gallery.querySelector(".gallery-full-image");
   const fullSizeLink = gallery.querySelector(".gallery-full-link");

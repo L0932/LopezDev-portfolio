@@ -1,0 +1,60 @@
+<section class="case-section case-gallery-section" aria-labelledby="gallery-title">
+  <div class="container">
+    <p class="section-eyebrow">Gallery</p>
+    <h2 id="gallery-title">Inside ForgeSim</h2>
+
+    <p class="gallery-intro">
+      Explore scenes and materials rendered in the current editor.
+      {{credits}}
+    </p>
+
+    <div class="scene-gallery" data-gallery>
+      <figure class="gallery-feature">
+        <a
+          class="gallery-full-image"
+          href="{{image}}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open {{title}} screenshot at full resolution"
+        >
+          <img
+            class="gallery-image"
+            src="{{image}}"
+            alt="{{alt}}"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption class="gallery-caption">
+          <div aria-live="polite" aria-atomic="true">
+            <h3 class="gallery-image-title">{{title}}</h3>
+            <p class="gallery-description">
+              {{description}}
+            </p>
+          </div>
+
+          <a
+            class="gallery-full-link"
+            href="{{image}}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >View full size</a>
+        </figcaption>
+      </figure>
+
+      <div class="gallery-controls" hidden>
+        <button type="button" data-gallery-previous>
+          Previous
+        </button>
+        <span class="gallery-counter">1 / {{total}}</span>
+        <button type="button" data-gallery-next>
+          Next
+        </button>
+      </div>
+
+      <div class="gallery-thumbnails" aria-label="Gallery screenshots">
+{{thumbnails}}
+      </div>
+    </div>
+  </div>
+</section>

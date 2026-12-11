@@ -83,7 +83,7 @@ collections:
             fields:
               - label: Image
                 name: image
-                widget: image
+                widget: gallery-image
                 choose_url: false
                 media_library:
                   allow_multiple: false

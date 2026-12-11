@@ -32,7 +32,7 @@ async function renderGallery() {
     throw new Error(`${source} needs at least one screenshot and optional text credits.`);
   }
 
-  const images = await Promise.all(screenshots.map(async (screenshot, index) => {
+  const entries = await Promise.all(screenshots.map(async (screenshot, index) => {
     const { image, title, description, alt, short_title = "" } = screenshot ?? {};
     if (![title, description, alt].every(value => typeof value === "string" && value.trim()) ||
         typeof short_title !== "string") {
@@ -40,9 +40,20 @@ async function renderGallery() {
     }
     if (typeof image !== "string" || !image.startsWith("/assets/") ||
         !/\.(png|jpe?g|webp|avif|gif)$/i.test(image) || /[\\\x00-\x1f\x7f]/.test(image) ||
-        image.slice(1).split("/").some(part => !part || part === "." || part === "..") ||
-        !(await stat(image.slice(1)).catch(() => null))?.isFile()) {
-      throw new Error(`Missing or invalid image for screenshot ${index + 1} in ${source}: ${image}`);
+        image.slice(1).split("/").some(part => !part || part === "." || part === "..")) {
+      throw new Error(`Invalid image path for screenshot ${index + 1} in ${source}: ${image}`);
+    }
+
+    const info = await stat(image.slice(1)).catch(error => {
+      if (error.code === "ENOENT") return null;
+      throw error;
+    });
+    if (!info) {
+      console.warn(`Skipping screenshot ${index + 1} in ${source}: missing image ${image}`);
+      return null;
+    }
+    if (!info.isFile()) {
+      throw new Error(`Image for screenshot ${index + 1} in ${source} is not a file: ${image}`);
     }
 
     return {
@@ -51,6 +62,9 @@ async function renderGallery() {
       shortTitle: escape(short_title.trim() || title)
     };
   }));
+
+  const images = entries.filter(Boolean);
+  if (!images.length) return "";
 
   const thumbnails = images.map(({ image, title, description, alt, shortTitle }, index) =>
     `        <a class="gallery-thumbnail${index === 0 ? " is-active" : ""}" href="${image}"

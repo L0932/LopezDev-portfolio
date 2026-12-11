@@ -166,11 +166,25 @@ if (overview.split(marker).length !== 2) throw new Error("Expected one ForgeSim 
 if (overview.split(galleryMarker).length !== 2) throw new Error("Expected one ForgeSim gallery marker.");
 const gallery = await renderGallery();
 
+const servicesPath = join("services", "index.html");
+const services = await readFile(servicesPath, "utf8");
+// Set FREELANCE_AVAILABILITY in the build environment to show a public status.
+const availabilityLabels = new Map([
+  ["available", "Available for freelance projects"],
+  ["limited", "Limited availability for freelance projects"],
+  ["unavailable", "Currently unavailable for freelance projects"]
+]);
+const availability = availabilityLabels.get(process.env.FREELANCE_AVAILABILITY?.trim().toLowerCase());
+const servicesPage = services.replace("<!-- Freelance availability -->", availability
+  ? `<p class="services-availability">${availability}</p>`
+  : "");
+
 await rm(site, { recursive: true, force: true });
 await mkdir(site);
 const staticFiles = ["_redirects", "admin", "assets", "index.html", "mediaqueries.css",
-  "projects", "robots.txt", "script.js", "sitemap.xml", "style.css"];
+  "projects", "robots.txt", "script.js", "services", "sitemap.xml", "style.css"];
 await Promise.all(staticFiles.map(path => cp(path, join(site, path), { recursive: true })));
+await writeFile(join(site, servicesPath), servicesPage);
 
 articles.sort((a, b) => b.fields.date.localeCompare(a.fields.date) || a.slug.localeCompare(b.slug));
 const cards = [];

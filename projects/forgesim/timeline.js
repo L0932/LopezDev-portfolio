@@ -8,7 +8,7 @@
   const typeSelect = typeFilter.querySelector("select");
   const feed = timeline.querySelector(".timeline-feed");
   const existingReleaseLinks = new Set(
-    [...feed.querySelectorAll('[data-post-type="release"] a')].map((link) => link.href)
+    [...feed.querySelectorAll('[data-post-type~="release"] a')].map((link) => link.href)
   );
 
   // Keep the curated cards and their summaries when a release already has one.
@@ -46,7 +46,8 @@
 
   const posts = [...timeline.querySelectorAll(".timeline-post")].map((article) => ({
     article,
-    date: article.querySelector("time").dateTime
+    date: article.querySelector("time").dateTime,
+    types: (article.dataset.postType || "").split(/\s+/)
   }));
   if (!posts.length) return;
 
@@ -60,9 +61,9 @@
   function renderPosts() {
     const type = typeSelect.value;
     let hasMatches = false;
-    for (const { article, date } of posts) {
+    for (const { article, date, types } of posts) {
       const matches = date.startsWith(selectedPrefix) &&
-        (!type || article.dataset.postType === type);
+        (!type || types.includes(type));
       article.hidden = !matches;
       hasMatches ||= matches;
     }

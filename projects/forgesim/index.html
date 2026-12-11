@@ -622,12 +622,15 @@
       </nav>
       <div class="timeline-feed">
         <div class="timeline-type-filter" data-timeline-type-filter hidden>
-          <label for="timeline-type">Post type</label>
+          <label for="timeline-type">Category</label>
           <select id="timeline-type">
             <option value="">All posts</option>
             <option value="article">Articles</option>
             <option value="release">Release notes</option>
             <option value="video">Videos</option>
+            <option value="announcement">Announcements</option>
+            <option value="asset">Assets</option>
+            <option value="sample-project">Sample Projects</option>
           </select>
         </div>
         <p class="timeline-period" role="status" data-timeline-period hidden></p>
@@ -641,9 +644,10 @@
           <p>A closer look at grouping objects without moving them, and how ForgeSim keeps track of changes to imported models.</p>
           <a href="./posts/scene-hierarchy/index.html">Read the article</a>
         </article>
-        <article class="timeline-post" data-post-type="video">
+        <article class="timeline-post" data-post-type="video announcement">
           <p class="timeline-post-meta">
             <span class="timeline-post-type">Video</span>
+            <span class="timeline-post-type">Announcement</span>
             <time datetime="2026-12-09">December 9, 2026</time>
           </p>
           <h3>ForgeSim preview video</h3>

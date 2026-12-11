@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import MarkdownIt from "markdown-it";
+import { categoryLabels, downloadUrl, hasCategory, isDownloadAttachment, postCategories } from "../admin/post-fields.mjs";
 
 const markdown = new MarkdownIt({ html: false });
 const sources = "content/forgesim";
@@ -40,6 +41,29 @@ async function renderVideo(video) {
         </figure>`;
 }
 
+async function renderDownloads(downloads, file) {
+  if (!downloads.length) return "";
+  const items = await Promise.all(downloads.map(async download => {
+    const { label, url, license, credits = "" } = download ?? {};
+    const href = downloadUrl(url);
+    if (![label, license].every(value => typeof value === "string" && value.trim()) ||
+        !href || typeof credits !== "string") {
+      throw new Error(`Each download in ${file} needs link text, a ZIP attachment or HTTPS URL, and a license.`);
+    }
+    const attachment = isDownloadAttachment(url);
+    if (attachment && !(await stat(url.slice(1)).catch(() => null))?.isFile()) {
+      throw new Error(`Missing ZIP attachment in ${file}: ${url}`);
+    }
+
+    return `<li><a href="${escape(href)}"${attachment ? " download" : ""}>${escape(label)}</a><br />
+              License: ${escape(license)}${credits.trim() ? `<br />Credits: ${escape(credits)}` : ""}</li>`;
+  }));
+  return `<section class="case-decision article-content article-downloads" aria-labelledby="downloads-title">
+          <h2 id="downloads-title">Downloads</h2>
+          <ul>${items.join("\n")}</ul>
+        </section>`;
+}
+
 const template = await readFile("templates/forgesim-article.html", "utf8");
 const articles = [];
 for (const file of await readdir(sources)) {
@@ -53,25 +77,33 @@ for (const file of await readdir(sources)) {
     throw new Error(`Invalid article slug or existing page: ${file}`);
   }
 
-  const { title, date, summary, body, videos = [] } = JSON.parse(await readFile(join(sources, file), "utf8"));
+  const { title, date, summary, body, categories = [], downloads = [], videos = [] } =
+    JSON.parse(await readFile(join(sources, file), "utf8"));
   if (![title, date, summary, body].every(value => typeof value === "string" && value.trim()) ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Array.isArray(videos)) {
+      !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Array.isArray(videos) || !Array.isArray(downloads)) {
     throw new Error(`Invalid article fields: ${file}`);
+  }
+  if (!Array.isArray(categories) || !categories.every(hasCategory)) {
+    throw new Error(`Invalid timeline categories in ${file}.`);
   }
   const published = new Date(date);
   if (!Number.isFinite(published.getTime()) || published.toISOString().slice(0, 10) !== date) {
     throw new Error(`Invalid publication date in ${file}: ${date}`);
   }
 
+  const types = postCategories(categories);
+  const labels = types.map(type => categoryLabels[type]);
   const fields = {
     title: escape(title),
     date,
     summary: escape(summary),
     displayDate: displayDate.format(published),
+    categories: labels.join(" · "),
     body: markdown.render(body),
+    downloads: await renderDownloads(downloads, file),
     videos: (await Promise.all(videos.map(renderVideo))).join("\n")
   };
-  articles.push({ slug, fields });
+  articles.push({ slug, fields, types, labels });
 }
 
 const overview = await readFile(join(project, "index.html"), "utf8");
@@ -85,19 +117,19 @@ await Promise.all(staticFiles.map(path => cp(path, join(site, path), { recursive
 
 articles.sort((a, b) => b.fields.date.localeCompare(a.fields.date) || a.slug.localeCompare(b.slug));
 const cards = [];
-for (const { slug, fields } of articles) {
+for (const { slug, fields, types, labels } of articles) {
   const output = join(site, articleRoot, slug);
   await mkdir(output, { recursive: true });
   const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => fields[key]);
   await writeFile(join(output, "index.html"), html);
-  cards.push(`        <article class="timeline-post" data-post-type="article">
+  cards.push(`        <article class="timeline-post" data-post-type="${types.join(" ")}">
           <p class="timeline-post-meta">
-            <span class="timeline-post-type">Article</span>
+            ${labels.map(label => `<span class="timeline-post-type">${label}</span>`).join("\n            ")}
             <time datetime="${fields.date}">${fields.displayDate}</time>
           </p>
           <h3>${fields.title}</h3>
           <p>${fields.summary}</p>
-          <a href="./posts/${slug}/">Read the article</a>
+          <a href="./posts/${slug}/">${types.includes("article") ? "Read the article" : "View post"}</a>
         </article>`);
 }
 

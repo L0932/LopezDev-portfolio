@@ -23,6 +23,22 @@
   margin-bottom: 0.8rem;
 }
 
+.services-project-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.services-project-title img {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
 .package-card {
   display: flex;
   flex-direction: column;

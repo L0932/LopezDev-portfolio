@@ -1,0 +1,18 @@
+{
+  "screenshots": [
+    {
+      "image": "/assets/forgesim-scene-20261211t012442-000z.png",
+      "title": "Generator",
+      "short_title": "Gernator thumbnail label",
+      "description": "caption caption caption",
+      "alt": "alt text"
+    },
+    {
+      "image": "/assets/forgesim-editor-20261211t012707-687z.png",
+      "description": "caption caption caption",
+      "alt": "alt text",
+      "title": "title",
+      "short_title": "thl"
+    }
+  ]
+}

@@ -62,3 +62,34 @@ collections:
           - { label: MP4 file, name: file, widget: file }
           - { label: Caption, name: caption, widget: string }
           - { label: Poster, name: poster, widget: image, required: false }
+
+  - name: forgesim_page
+    label: ForgeSim page
+    files:
+      - name: screenshot_gallery
+        label: Screenshot gallery
+        file: content/forgesim-gallery.json
+        format: json
+        media_folder: /assets
+        public_folder: /assets
+        fields:
+          - label: Screenshots
+            name: screenshots
+            widget: list
+            label_singular: Screenshot
+            summary: '{{fields.title}}'
+            hint: The first screenshot is featured when the page opens. Drag entries to reorder them.
+            min: 1
+            fields:
+              - label: Image
+                name: image
+                widget: gallery-image
+                choose_url: false
+                media_library:
+                  allow_multiple: false
+                hint: Upload or select a PNG, JPEG, WebP, AVIF, or GIF from the media library.
+              - { label: Title, name: title, widget: string }
+              - { label: Thumbnail label, name: short_title, widget: string, required: false }
+              - { label: Caption, name: description, widget: text }
+              - { label: Alt text, name: alt, widget: string, hint: Describe what the screenshot shows. }
+          - { label: Gallery credits, name: credits, widget: markdown, required: false }

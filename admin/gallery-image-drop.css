@@ -1,0 +1,20 @@
+.gallery-image-drop {
+  border: 2px dashed #a2adbd;
+  border-radius: 5px;
+  padding: 0.6rem;
+}
+
+.gallery-image-drop[data-dragging="true"] {
+  background: #e8f1fe;
+  border-color: #2366ae;
+}
+
+.gallery-image-drop p {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+}
+
+.gallery-image-drop [role="alert"] {
+  margin: 0.5rem 0 0;
+  color: #a22929;
+}

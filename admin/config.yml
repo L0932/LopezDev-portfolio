@@ -43,13 +43,15 @@ collections:
         name: downloads
         widget: list
         required: false
-        hint: Add hosted ZIPs or individual files. Put ForgeSim version and opening instructions in the post body.
+        hint: Upload a ZIP with the project files, licenses, and attributions, or insert a hosted HTTPS link. Put ForgeSim version and opening instructions in the post body.
         fields:
           - { label: Link text, name: label, widget: string }
-          - label: Download URL
+          - label: ZIP attachment or external link
             name: url
-            widget: string
-            pattern: ['^https://[^\s/]+\S*$', 'Enter a full HTTPS URL.']
+            widget: file
+            choose_url: true
+            media_library:
+              allow_multiple: false
           - { label: License, name: license, widget: string }
           - { label: Credits, name: credits, widget: string, required: false }
       - label: Demo videos

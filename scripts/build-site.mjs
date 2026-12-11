@@ -1,7 +1,7 @@
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import MarkdownIt from "markdown-it";
-import { categoryLabels, downloadUrl, hasCategory, postCategories } from "../admin/post-fields.mjs";
+import { categoryLabels, downloadUrl, hasCategory, isDownloadAttachment, postCategories } from "../admin/post-fields.mjs";
 
 const markdown = new MarkdownIt({ html: false });
 const sources = "content/forgesim";
@@ -41,19 +41,23 @@ async function renderVideo(video) {
         </figure>`;
 }
 
-function renderDownloads(downloads, file) {
+async function renderDownloads(downloads, file) {
   if (!downloads.length) return "";
-  const items = downloads.map(download => {
+  const items = await Promise.all(downloads.map(async download => {
     const { label, url, license, credits = "" } = download ?? {};
     const href = downloadUrl(url);
     if (![label, license].every(value => typeof value === "string" && value.trim()) ||
         !href || typeof credits !== "string") {
-      throw new Error(`Each download in ${file} needs link text, an HTTPS URL, and a license.`);
+      throw new Error(`Each download in ${file} needs link text, a ZIP attachment or HTTPS URL, and a license.`);
+    }
+    const attachment = isDownloadAttachment(url);
+    if (attachment && !(await stat(url.slice(1)).catch(() => null))?.isFile()) {
+      throw new Error(`Missing ZIP attachment in ${file}: ${url}`);
     }
 
-    return `<li><a href="${escape(href)}">${escape(label)}</a><br />
+    return `<li><a href="${escape(href)}"${attachment ? " download" : ""}>${escape(label)}</a><br />
               License: ${escape(license)}${credits.trim() ? `<br />Credits: ${escape(credits)}` : ""}</li>`;
-  });
+  }));
   return `<section class="case-decision article-content article-downloads" aria-labelledby="downloads-title">
           <h2 id="downloads-title">Downloads</h2>
           <ul>${items.join("\n")}</ul>
@@ -96,7 +100,7 @@ for (const file of await readdir(sources)) {
     displayDate: displayDate.format(published),
     categories: labels.join(" · "),
     body: markdown.render(body),
-    downloads: renderDownloads(downloads, file),
+    downloads: await renderDownloads(downloads, file),
     videos: (await Promise.all(videos.map(renderVideo))).join("\n")
   };
   articles.push({ slug, fields, types, labels });

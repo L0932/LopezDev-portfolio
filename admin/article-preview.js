@@ -1,4 +1,4 @@
-import { categoryLabels, downloadUrl, postCategories } from "./post-fields.mjs";
+import { categoryLabels, downloadUrl, isDownloadAttachment, postCategories } from "./post-fields.mjs";
 
 // Use Decap's widget renderer so Markdown and draft images preview as you edit.
 (function registerForgeSimPreview() {
@@ -23,9 +23,11 @@ import { categoryLabels, downloadUrl, postCategories } from "./post-fields.mjs";
       : "";
     const categories = postCategories(data.categories).map(type => categoryLabels[type]).join(" · ");
     const downloads = (data.downloads || []).map(({ label, url, license, credits }, index) => {
-      const href = downloadUrl(url);
+      const attachment = isDownloadAttachment(url);
+      const asset = attachment ? getAsset(url).toString() : "";
+      const href = asset && asset !== url ? asset : downloadUrl(url);
       return h("li", { key: index },
-        href ? h("a", { href }, label || "Download") : (label || "Download"),
+        href ? h("a", { href, download: attachment || undefined }, label || "Download") : (label || "Download"),
         license && h("br"), license && `License: ${license}`,
         credits && h("br"), credits && `Credits: ${credits}`
       );

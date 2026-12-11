@@ -1,29 +1,32 @@
 {
   "screenshots": [
     {
-      "image": "/assets/forgesim-editor.png",
-      "title": "Flight Helmet",
-      "description": "Imported glTF materials in the scene editor.",
-      "alt": "Flight Helmet displayed in ForgeSim's scene editor."
+      "image": "/assets/forgesim-scene-20261211t023232-532z.png",
+      "title": "Flight Helmet in Winter Light",
+      "description": "The Flight Helmet model rendered in ForgeSim, with winter daylight bringing out the textures of leather, metal, and wood.",
+      "alt": "A brown flight helmet with green-tinted goggles and a black oxygen mask on a wooden stand in a snowy forest.",
+      "short_title": "Flight Helmet"
     },
     {
-      "image": "/assets/sponza-lion-gallery.png",
-      "title": "Sponza — Architectural Detail",
-      "short_title": "Sponza detail",
-      "description": "A close-up of Sponza’s carved lion relief, showing textured stone materials rendered in ForgeSim.",
-      "alt": "Carved stone lion relief from Sponza displayed in the ForgeSim editor."
+      "image": "/assets/forgesim-scene-20261211t012525-242z.png",
+      "title": "Portable Generator in the Workshop",
+      "short_title": "Generator",
+      "description": "A close-up of a weathered portable generator in ForgeSim, showing chipped paint, worn metal, and workshop tools under scene lighting.",
+      "alt": "Weathered yellow EN2500 generator on a green tool cart beside a cordless impact driver."
     },
     {
-      "image": "/assets/forgesim-material-gallery.png",
-      "title": "Material gallery",
-      "description": "Compare metallic and dielectric surfaces under shared lighting.",
-      "alt": "ForgeSim material gallery with rows of spheres showing different materials and roughness."
+      "image": "/assets/forgesim-editor-20261211t022404-043z.png",
+      "title": "Stormtrooper Scene in ForgeSim",
+      "description": "A stormtrooper scene in the ForgeSim editor, with a point light selected in the Inspector and linked model assets visible in the Hierarchy.",
+      "alt": "A stormtrooper aims a blaster down a metal corridor in the ForgeSim viewport, with point-light settings open in the Inspector.",
+      "short_title": "Stormtrooper "
     },
     {
-      "image": "/assets/forgesim-workshop.png",
-      "title": "Workshop",
+      "image": "/assets/forgesim-editor-20261211t022732-403z.png",
+      "title": "Stone Block Material Inspection",
       "description": "An imported workshop environment with textured objects in the editor.",
-      "alt": "Workshop scene in ForgeSim with a scooter, tools, and equipment."
+      "alt": "A sphere covered in raised stone blocks and recessed mortar joints against a sunlit sky and water.",
+      "short_title": "Stone Blocks"
     }
   ],
   "credits": "Flight Helmet model from [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/FlightHelmet)."

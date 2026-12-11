@@ -24,10 +24,10 @@
     {
       "image": "/assets/forgesim-editor-20261211t022732-403z.png",
       "title": "Stone Block Material Inspection",
-      "description": "An imported workshop environment with textured objects in the editor.",
+      "description": "A stone-block material on a sphere in the ForgeSim editor, with daylight revealing the raised stones and recessed mortar joints.",
       "alt": "A sphere covered in raised stone blocks and recessed mortar joints against a sunlit sky and water.",
       "short_title": "Stone Blocks"
     }
   ],
-  "credits": "Flight Helmet model from [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/FlightHelmet)."
+  "credits": ""
 }

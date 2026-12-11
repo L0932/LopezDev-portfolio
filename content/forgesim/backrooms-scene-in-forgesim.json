@@ -1,0 +1,19 @@
+{
+  "title": "Backrooms scene in ForgeSim",
+  "date": "2026-12-10",
+  "summary": "Download an editable Backrooms scene for ForgeSim. Explore the yellow hallways, inspect the linked glTF models, and move the soldier to set up your own shot.",
+  "categories": [
+    "sample-project",
+    "article",
+    "announcement"
+  ],
+  "body": "![A yellow Backrooms hallway beside a small room with an armchair and a high window.](/assets/forgesim-posts/forgesim-scene-20261211t025947-469z.png)\n*If you’re an armchair theologian, I think I found your office.*\n\n\n## Discovering the Backrooms\n\nWhile scouring Sketchfab for assets, I stumbled into the Backrooms. Thankfully, I made it out with an editable ForgeSim scene to share.\n\nThe scene opens from a saved viewpoint looking down a yellow hallway, with an armchair tucked into a side room. The environment and the soldier are separate linked glTF models, so you can move the character around without changing the environment.\n\n## Open the scene\n\nExtract the downloaded ZIP and open `backrooms.scene.json` in ForgeSim. Keep `ForgeSim.project.json` and the `imports` folder alongside the scene file so ForgeSim can find both models.\n\n## Try it in the editor\n\nExplore the corridors with the editor camera, then select `backrooms-soldier` in the Hierarchy to find the character. Try moving or rotating it and framing the scene from another corner. Save a copy if you want to keep your own arrangement.\n\n",
+  "downloads": [
+    {
+      "url": "https://github.com/L0932/ForgeSim/releases/download/v0.1.0-preview.15/forgesim_backrooms_project_scene.zip",
+      "label": "forgesim_backrooms_project_scene.zip",
+      "license": "CC BY 4.0 ",
+      "credits": "carlcapu9, BakhtiarSource"
+    }
+  ]
+}

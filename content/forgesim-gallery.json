@@ -1,27 +1,26 @@
 {
   "screenshots": [
     {
-      "image": "/assets/forgesim-scene-20261211t012525-242z.png",
-      "title": "Caesar Title",
+      "image": "/assets/forgesim-editor.png",
+      "title": "Flight Helmet",
       "description": "Imported glTF materials in the scene editor.",
-      "alt": "Caesar bust displayed on the streets of London",
-      "short_title": "Caesar"
+      "alt": "Flight Helmet displayed in ForgeSim's scene editor."
     },
     {
-      "image": "/assets/forgesim-editor-20261211t012707-687z.png",
+      "image": "/assets/sponza-lion-gallery.png",
       "title": "Sponza — Architectural Detail",
       "short_title": "Sponza detail",
       "description": "A close-up of Sponza’s carved lion relief, showing textured stone materials rendered in ForgeSim.",
       "alt": "Carved stone lion relief from Sponza displayed in the ForgeSim editor."
     },
     {
-      "image": "/assets/forgesim-scene-20261116t174759-008z.png",
+      "image": "/assets/forgesim-material-gallery.png",
       "title": "Material gallery",
       "description": "Compare metallic and dielectric surfaces under shared lighting.",
       "alt": "ForgeSim material gallery with rows of spheres showing different materials and roughness."
     },
     {
-      "image": "/assets/forgesim-editor-20261202t180821-056z.png",
+      "image": "/assets/forgesim-workshop.png",
       "title": "Workshop",
       "description": "An imported workshop environment with textured objects in the editor.",
       "alt": "Workshop scene in ForgeSim with a scooter, tools, and equipment."
